@@ -38,8 +38,9 @@ jobs:
 
           Push-Location SaadiyaV2
           try {
-            & .\Saadiya.exe --test
-            $testExitCode = $LASTEXITCODE
+            $testProcess = Start-Process -FilePath (Join-Path $PWD.Path 'Saadiya.exe') `
+              -ArgumentList '--test' -WorkingDirectory $PWD.Path -Wait -PassThru
+            $testExitCode = $testProcess.ExitCode
 
             $trial = Get-ChildItem -Directory -Filter 'trial-*' |
               Sort-Object LastWriteTime -Descending |
