@@ -1,0 +1,78 @@
+<Window xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="Saadiya  /  Studio social" Width="1150" Height="765" MinWidth="980" MinHeight="680" WindowStartupLocation="CenterScreen" Background="#F1F5F8" FontFamily="Segoe UI" FontSize="14" Foreground="#182C42">
+<Window.Resources>
+<Style TargetType="Button"><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#1E435A"/><Setter Property="Background" Value="#E8F0F5"/><Setter Property="Padding" Value="15,10"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Name="B" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".78"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value=".48"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="cta" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#006F65"/><Setter Property="Foreground" Value="White"/></Style>
+<Style TargetType="TextBox"><Setter Property="BorderBrush" Value="#C3D1DA"/><Setter Property="Padding" Value="9,7"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+<Style x:Key="label" TargetType="TextBlock"><Setter Property="Margin" Value="0,13,0,6"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+<Style x:Key="hint" TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="#506779"/><Setter Property="Margin" Value="0,6,0,7"/></Style>
+<Style x:Key="card" TargetType="Border"><Setter Property="CornerRadius" Value="14"/><Setter Property="Padding" Value="22"/><Setter Property="Background" Value="White"/></Style>
+<Style TargetType="DataGrid"><Setter Property="IsReadOnly" Value="True"/><Setter Property="SelectionMode" Value="Single"/><Setter Property="CanUserAddRows" Value="False"/><Setter Property="CanUserReorderColumns" Value="False"/><Setter Property="AutoGenerateColumns" Value="False"/><Setter Property="HeadersVisibility" Value="Column"/><Setter Property="GridLinesVisibility" Value="Horizontal"/><Setter Property="HorizontalGridLinesBrush" Value="#E8F0F5"/><Setter Property="BorderThickness" Value="0"/><Setter Property="RowHeight" Value="37"/><Setter Property="Background" Value="White"/></Style>
+<Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#F1F5F8"/><Setter Property="Padding" Value="4,9"/><Setter Property="Foreground" Value="#455C72"/></Style>
+</Window.Resources>
+<Grid><Grid.ColumnDefinitions><ColumnDefinition Width="191"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Border Background="#112B40" Padding="18,28,11,20"><DockPanel>
+<StackPanel DockPanel.Dock="Top">
+<TextBlock Text="Saadiya" Foreground="White" FontWeight="Bold" FontSize="28"/>
+<TextBlock Text="STUDIO SOCIAL   /   V2" FontSize="11" FontWeight="SemiBold" Foreground="#6DDBCD" Margin="1,3,0,39"/>
+<Button Name="New" Content="Nouvelle mission" Style="{StaticResource cta}"/>
+<Button Name="Queue" Content="Mes missions" Margin="0,10,8,10"/>
+<Button Name="Tools" Content="Robots V1"/>
+</StackPanel>
+<StackPanel VerticalAlignment="Bottom">
+<TextBlock Text="●   Mode local" Foreground="#79E0CD" FontWeight="SemiBold"/>
+<TextBlock Text="Les données restent sur ce PC jusqu’à l’ouverture d’une destination." TextWrapping="Wrap" Foreground="#C1D3DE" FontSize="12" Margin="0,8,10,8"/>
+<TextBlock Text="Aperçu  0.2.0" Foreground="#93ADBF" FontSize="12"/>
+</StackPanel></DockPanel></Border>
+<Grid Grid.Column="1" Margin="25,22,25,14"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<DockPanel Margin="0,0,0,17"><TextBlock Name="Head" Text="Nouvelle mission" FontSize="25" FontWeight="SemiBold"/><TextBlock Name="Total" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#526D7C"/></DockPanel>
+<ScrollViewer Name="Edit" Grid.Row="1" VerticalScrollBarVisibility="Auto"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.45*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Border Style="{StaticResource card}" Margin="0,0,16,0"><StackPanel>
+<StackPanel Orientation="Horizontal"><RadioButton Name="FB" Content="Facebook Groupes" IsChecked="True" Margin="0,0,24,0"/><RadioButton Name="WA" Content="WhatsApp"/></StackPanel>
+<TextBlock Style="{StaticResource label}" Text="Nom de la mission"/><TextBox Name="TitleBox" MaxLength="100" Height="38"/>
+<DockPanel Margin="0,12,0,6"><Button Name="ImportText" Content="Importer JSON" DockPanel.Dock="Right" Padding="10,5" FontSize="12"/><TextBlock Text="Texte" VerticalAlignment="Center" FontWeight="SemiBold"/></DockPanel>
+<ComboBox Name="Variants" Visibility="Collapsed" Height="29" Margin="0,0,0,6"/>
+<TextBox Name="Body" Height="100" MaxLength="8000" AcceptsReturn="True"/>
+<DockPanel Margin="0,12,0,5"><Button Name="ImportTargets" Content="Importer la liste" DockPanel.Dock="Right" Padding="10,5" FontSize="12"/><TextBlock Name="TargetLabel" VerticalAlignment="Center" FontWeight="SemiBold"/></DockPanel>
+<TextBlock Name="Format" Style="{StaticResource hint}" Margin="0,0,0,6"/>
+<TextBox Name="Targets" AcceptsReturn="True" Height="95"/>
+<TextBlock Style="{StaticResource label}" Text="Pièce jointe facultative"/>
+<DockPanel><Button Name="Media" Content="Choisir" Padding="10,6"/><Button Name="ClearMedia" Content="Retirer" Padding="10,6"/><TextBlock Name="MediaName" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
+<TextBlock Name="FileHint" Style="{StaticResource hint}"/>
+</StackPanel></Border>
+<StackPanel Grid.Column="1">
+<Border Style="{StaticResource card}"><StackPanel>
+<TextBlock Text="APERÇU   /   01" Foreground="#006F65" FontSize="12" FontWeight="Bold"/>
+<TextBlock Name="Dest" TextWrapping="Wrap" Margin="0,10,0,7" MaxHeight="58" FontWeight="SemiBold"/>
+<ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="132"><TextBlock Name="Sample" TextWrapping="Wrap" MinHeight="55"/></ScrollViewer>
+<TextBlock Name="Info" Style="{StaticResource hint}"/>
+</StackPanel></Border>
+<Border Style="{StaticResource card}" Margin="0,14,0,0"><StackPanel>
+<TextBlock Text="Préparation locale" FontSize="17" FontWeight="SemiBold"/>
+<TextBlock Style="{StaticResource hint}" Text="Le lot est créé sur ce PC. Chaque destination reste à valider dans le navigateur."/>
+<CheckBox Name="Later" Content="Planifier la préparation" Margin="0,7,0,8"/>
+<StackPanel Name="Clock" Orientation="Horizontal" Visibility="Collapsed"><DatePicker Name="Day" Width="142" Height="35"/><TextBox Name="Hour" Width="68" Margin="7,0,0,0" MaxLength="5"/></StackPanel>
+<TextBlock Style="{StaticResource hint}" Text="Heure du PC. Si l’application est fermée, la préparation reprend à la réouverture."/>
+<Button Name="Create" Style="{StaticResource cta}" Content="Préparer le lot" Margin="0,8,0,8"/>
+<Button Name="Reset" Content="Vider le formulaire" Margin="0"/>
+</StackPanel></Border></StackPanel>
+</Grid></ScrollViewer>
+<Grid Name="Jobs" Grid.Row="1" Visibility="Collapsed"><Grid.RowDefinitions><RowDefinition Height="1.1*"/><RowDefinition Height="1.35*"/></Grid.RowDefinitions>
+<Border Style="{StaticResource card}" Margin="0,0,0,14"><Grid><DataGrid Name="Table"><DataGrid.Columns>
+<DataGridTextColumn Header="Mission" Binding="{Binding Title}" Width="*"/><DataGridTextColumn Header="Canal" Binding="{Binding Channel}" Width="105"/><DataGridTextColumn Header="Préparation" Binding="{Binding When}" Width="151"/><DataGridTextColumn Header="État" Binding="{Binding State}" Width="123"/><DataGridTextColumn Header="Traité" Binding="{Binding Count}" Width="68"/>
+</DataGrid.Columns></DataGrid><TextBlock Name="Empty" Text="La file est vide. Créez une mission pour commencer." VerticalAlignment="Center" HorizontalAlignment="Center"/></Grid></Border>
+<Border Grid.Row="1" Style="{StaticResource card}"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+<TextBlock Name="JobTitle" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+<TextBlock Name="Reason" Style="{StaticResource hint}"/>
+<TextBox Name="Review" Height="80" IsReadOnly="True"/>
+<WrapPanel Margin="0,12,0,8"><Button Name="Go" Style="{StaticResource cta}" Content="Ouvrir la destination"/><Button Name="Copy" Content="Copier le texte"/><Button Name="Done" Content="Confirmer le traitement"/></WrapPanel>
+<WrapPanel><Button Name="Folder" Content="Voir le lot"/><Button Name="Pause" Content="Suspendre"/><Button Name="Cancel" Content="Annuler la mission"/><Button Name="Clone" Content="Dupliquer"/></WrapPanel>
+</StackPanel></ScrollViewer></Border></Grid>
+<Border Grid.Row="1" Name="Inventory" Style="{StaticResource card}" Visibility="Collapsed"><DockPanel>
+<StackPanel DockPanel.Dock="Top"><TextBlock Text="Télécommande des programmes installés" FontSize="19" FontWeight="SemiBold"/>
+<TextBlock Text="Les robots historiques utilisent leur propre configuration et peuvent publier directement. Les lots V2 ne sont jamais injectés dans la V1." Style="{StaticResource hint}"/>
+<WrapPanel Margin="0,7,0,12"><Button Name="Refresh" Content="Détecter à nouveau"/><Button Name="Run" Content="Lancer le robot V1…" Style="{StaticResource cta}"/><Button Name="Stop" Content="Demander la fermeture"/></WrapPanel></StackPanel>
+<TextBox Name="Log" DockPanel.Dock="Bottom" Height="93" Margin="0,14,0,0" IsReadOnly="True"/>
+<DataGrid Name="Bots"><DataGrid.Columns><DataGridTextColumn Header="Robot" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="Programme" Binding="{Binding FileName}" Width="165"/><DataGridTextColumn Header="État du lanceur" Binding="{Binding Status}" Width="170"/><DataGridTextColumn Header="Instances repérées" Binding="{Binding Instances}" Width="154"/></DataGrid.Columns></DataGrid>
+</DockPanel></Border>
+<TextBlock Name="Status" Grid.Row="2" TextWrapping="Wrap" Foreground="#425F71" FontSize="13" Margin="0,12,0,0"/>
+</Grid></Grid></Window>
