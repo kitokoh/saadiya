@@ -27,6 +27,8 @@ Le script compile les sources et crée `Saadiya.exe` dans ce dossier. Les missio
 
 Le mode `--test` exécute les contrôles locaux sans compte social ni réseau, puis écrit `tests.log` dans un dossier `trial-*` créé dans le répertoire courant. Le prototype actuel passe neuf contrôles, dont l’import Facebook et WhatsApp, la reprise d’un lot et la fermeture d’un processus témoin. La recette ne prouve pas une publication réelle.
 
+La GitHub Action `.github/workflows/saadiya-v2-windows.yml` répète la compilation et ces neuf contrôles sur Windows à chaque changement du prototype. Elle publie le SHA, la version de Windows et le journal en artefact conservé 30 jours.
+
 ## État et limites
 
 La compilation et le mode de recette ont été exécutés sur Windows avec le compilateur .NET Framework fourni par le poste. Le chargement de `Window.xaml` passe dans cette recette. Un journal d’essai plus ancien contenait une erreur WPF à `Window.Resources`; il n’a pas été reproduit sur la révision de cette branche.
