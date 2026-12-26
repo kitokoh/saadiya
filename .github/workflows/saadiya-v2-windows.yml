@@ -1,0 +1,86 @@
+name: Saadiya V2 Windows local checks
+
+on:
+  pull_request:
+    paths:
+      - "SaadiyaV2/**"
+      - ".github/workflows/saadiya-v2-windows.yml"
+  push:
+    branches: [main]
+    paths:
+      - "SaadiyaV2/**"
+      - ".github/workflows/saadiya-v2-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-local-checks:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Compile WPF prototype
+        shell: cmd
+        run: SaadiyaV2\compiler.cmd
+
+      - name: Run offline checks and record evidence
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $evidence = Join-Path $env:RUNNER_TEMP 'saadiya-v2-evidence.txt'
+          @(
+            "revision=$env:GITHUB_SHA"
+            "windows=$([Environment]::OSVersion.VersionString)"
+          ) | Set-Content -LiteralPath $evidence
+
+          Push-Location SaadiyaV2
+          try {
+            & .\Saadiya.exe --test
+            $testExitCode = $LASTEXITCODE
+
+            $trial = Get-ChildItem -Directory -Filter 'trial-*' |
+              Sort-Object LastWriteTime -Descending |
+              Select-Object -First 1
+            if (-not $trial) { throw "Test exit $testExitCode; no trial folder was created." }
+
+            $log = Join-Path $trial.FullName 'tests.log'
+            $failure = Join-Path $trial.FullName 'failure.txt'
+            if (Test-Path -LiteralPath $failure) {
+              Add-Content -LiteralPath $evidence -Value (Get-Content -LiteralPath $failure)
+            }
+            if ($testExitCode -ne 0) {
+              throw "Saadiya.exe --test exited with code $testExitCode"
+            }
+            if (-not (Test-Path -LiteralPath $log)) { throw 'tests.log was not produced.' }
+            $lines = @(Get-Content -LiteralPath $log)
+            $expected = @(
+              'deduplication', 'invalid host', 'due', 'Facebook import',
+              'recovery', 'manual completion', 'future', 'WhatsApp import',
+              'witness exit'
+            )
+            foreach ($check in $expected) {
+              if (-not ($lines -contains "OK $check")) {
+                throw "Missing successful check: $check"
+              }
+            }
+
+            Add-Content -LiteralPath $evidence -Value $lines
+            Copy-Item -LiteralPath $log -Destination (Join-Path $env:RUNNER_TEMP 'saadiya-v2-tests.log')
+          }
+          finally {
+            Pop-Location
+          }
+
+      - name: Preserve validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: saadiya-v2-windows-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/saadiya-v2-evidence.txt
+            ${{ runner.temp }}/saadiya-v2-tests.log
+          if-no-files-found: warn
+          retention-days: 30
